@@ -154,6 +154,9 @@ static int slbt_output_config_mkvars(const struct slbt_driver_ctx * dctx)
 	if (slbt_dprintf(fdout,"# assembler\n" "AS=\"%s\"\n\n",cctx->host.as) < 0)
 		return SLBT_SYSTEM_ERROR(dctx,0);
 
+	if (slbt_dprintf(fdout,"# Shared library suffix\n" "shrext_cmds=\"%s\"\n\n",cctx->settings.dsosuffix) < 0)
+		return SLBT_SYSTEM_ERROR(dctx,0);
+
 	if (slbt_dprintf(fdout,"# PE targets: modern import library compiler\n" "MDSO=%s%s%s\n\n",
 			cctx->host.mdso[0] ? "\"" : "",
 			cctx->host.mdso[0] ? cctx->host.mdso : "",
