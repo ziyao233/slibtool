@@ -1,3 +1,16 @@
+0.7.3:
+
+This patch release presents several minor fixes and small improvements.
+
+config:      slbt_output_config_mkvars(): also output the shrext_cmds variable.
+driver:      slbt_split_argv(): special-case argv[0].
+driver:      slbt_split_argv(): properly handle --mode=execute.
+project:     added config/cfgdefs.usage.
+project:     added the --m4-dir switch (install aux files to a custom location).
+project:     do not prepend $(DESTDIR) to the SLBT_PACKAGE_DATADIR CFLAGS macro.
+slibtool.m4: implemented SLIBTOOL_PROG_RC and synonym macros.
+slibtoolize: fully support installation of .m4 files to a separate location.
+
 0.7.2:
 
 The purpose of this patch release, with only four small changes since the
