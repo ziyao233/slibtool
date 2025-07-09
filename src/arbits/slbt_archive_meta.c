@@ -326,6 +326,7 @@ int slbt_ar_get_archive_meta(
 	const char *                    slash;
 	const char *                    ch;
 	const char *                    fldcap;
+	const char *                    namemark;
 	size_t				nelements;
 	uint64_t                        nentries;
 	uint64_t                        nmembers;
@@ -454,7 +455,8 @@ int slbt_ar_get_archive_meta(
 			stblsize++;
 			stblsize++;
 
-			stblsize += namelen;
+			namemark  = &arhdr->ar_file_id[0];
+			namemark += sizeof(struct ar_raw_file_header);
 
 			arlongnames = arhdr;
 
@@ -487,6 +489,13 @@ int slbt_ar_get_archive_meta(
 				stblsize++;
 			} else {
 				attr = AR_HEADER_ATTR_NAME_REF | AR_HEADER_ATTR_SYSV;
+
+				ch = &namemark[nameoff];
+
+				for (; *ch && (*ch != '/') && (*ch != AR_OBJ_PADDING); )
+					ch++;
+
+				stblsize += (ch - &namemark[nameoff]) + 1;
 			}
 
 		/* bsd long name reference? */
