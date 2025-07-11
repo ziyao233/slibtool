@@ -183,8 +183,10 @@ slibtool_set_flavor()
 	fi
 
 	_slibtool="${SLIBTOOL:-slibtool}"
-	_slibtool_util="${_slibtool%% *}"
 	_slibtool_args="${_slibtool#* }"
+	_slibtool_util="${_slibtool%% *}"
+	_slibtool_util="${_slibtool_util%-shared}"
+	_slibtool_util="${_slibtool_util%-static}"
 
 	if [[ "${_slibtool%/*}" = "${_slibtool}" ]]; then
 		_slibtool_path=
