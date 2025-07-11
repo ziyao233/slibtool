@@ -183,6 +183,8 @@ slibtool_set_flavor()
 	fi
 
 	_slibtool="${SLIBTOOL:-slibtool}"
+	_slibtool_util="${_slibtool%% *}"
+	_slibtool_args="${_slibtool#* }"
 
 	if [[ "${_slibtool%/*}" = "${_slibtool}" ]]; then
 		_slibtool_path=
@@ -214,11 +216,11 @@ slibtool_set_flavor()
 			;;
 
 		'_yes_no')
-			SLIBTOOL="${SLIBTOOL:-slibtool}-shared"
+			SLIBTOOL="${_slibtool_util}-shared ${_slibtool_args}"
 			;;
 
 		'_no_yes')
-			SLIBTOOL="${SLIBTOOL:-slibtool}-static"
+			SLIBTOOL="${_slibtool_util}-static ${_slibtool_args}"
 			;;
 
 		'_no_no')
