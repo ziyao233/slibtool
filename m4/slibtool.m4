@@ -187,6 +187,8 @@ slibtool_set_flavor()
 	case "${_slibtool}" in
 		*' '*)
 			_slibtool_args="${_slibtool#* }"
+			_slibtool_args="${_slibtool_args%--prefer-sltdl}"
+			_slibtool_args="${_slibtool_args% }"
 			;;
 		*)
 			_slibtool_args=
