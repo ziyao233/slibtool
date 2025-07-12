@@ -178,51 +178,56 @@ AC_BEFORE([$0],[SLIBTOOL_INIT])
 # ---------------------------------------------------------------------------
 slibtool_set_flavor()
 {
-	if [[ -z "${SLIBTOOL:-}" ]]; then
-		SLIBTOOL="${LIBTOOL:-}"
-	fi
-
 	_slibtool="${SLIBTOOL:-slibtool}"
-	_slibtool_args="${_slibtool#* }"
+
 	_slibtool_util="${_slibtool%% *}"
 	_slibtool_util="${_slibtool_util%-shared}"
 	_slibtool_util="${_slibtool_util%-static}"
 
-	if [[ "${_slibtool%/*}" = "${_slibtool}" ]]; then
+	case "${_slibtool}" in
+		'* *')
+			_slibtool_args="${_slibtool#* }"
+			;;
+		'*')
+			_slibtool_args=
+			;;
+	esac
+
+	if [[ "${_slibtool_util%/*}" = "${_slibtool_util}" ]]; then
 		_slibtool_path=
 	else
-		_slibtool_path="${_slibtool%/*}/"
+		_slibtool_path="${_slibtool_util%/*}/"
 	fi
 
-	case "${_slibtool##*/}" in
+	case "${_slibtool_util##*/}" in
 		'rlibtool')
-			SLIBTOOL="${_slibtool_path}"'slibtool'
+			_slibtool_util="${_slibtool_path}"'slibtool'
 			;;
 
 		'rclibtool')
-			SLIBTOOL="${_slibtool_path}"'clibtool'
+			_slibtool_util="${_slibtool_path}"'clibtool'
 			;;
 
 		'rdlibtool')
-			SLIBTOOL="${_slibtool_path}"'dlibtool'
+			_slibtool_util="${_slibtool_path}"'dlibtool'
 			;;
 
 		'rdclibtool')
-			SLIBTOOL="${_slibtool_path}"'dclibtool'
+			_slibtool_util="${_slibtool_path}"'dclibtool'
 			;;
 	esac
 
 	case "_${slibtool_enable_shared}_${slibtool_enable_static}" in
 		'_yes_yes')
-			SLIBTOOL="${SLIBTOOL:-slibtool}"
+			SLIBTOOL="${_slibtool_util}${_slibtool_args:+ }${_slibtool_args}"
 			;;
 
 		'_yes_no')
-			SLIBTOOL="${_slibtool_util}-shared ${_slibtool_args}"
+			SLIBTOOL="${_slibtool_util}-shared${_slibtool_args:+ }${_slibtool_args}"
 			;;
 
 		'_no_yes')
-			SLIBTOOL="${_slibtool_util}-static ${_slibtool_args}"
+			SLIBTOOL="${_slibtool_util}-static${_slibtool_args:+ }${_slibtool_args}"
 			;;
 
 		'_no_no')
