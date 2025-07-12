@@ -185,10 +185,10 @@ slibtool_set_flavor()
 	_slibtool_util="${_slibtool_util%-static}"
 
 	case "${_slibtool}" in
-		'* *')
+		*' '*)
 			_slibtool_args="${_slibtool#* }"
 			;;
-		'*')
+		*)
 			_slibtool_args=
 			;;
 	esac
