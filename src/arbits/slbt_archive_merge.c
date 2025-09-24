@@ -264,8 +264,6 @@ int slbt_ar_merge_archives(
 					break;
 
 				case AR_MEMBER_ATTR_NAMESTRS:
-					snamestrs += meminfo->ar_object_size;
-
 					if (!arnames)
 						arnames = meminfo;
 
@@ -278,6 +276,12 @@ int slbt_ar_merge_archives(
 					smembers |= 1;
 					smembers ^= 1;
 					nmembers++;
+
+					if ((meminfo->ar_file_header.ar_header_attr & AR_HEADER_ATTR_SYSV) &&
+					    (meminfo->ar_file_header.ar_header_attr & AR_HEADER_ATTR_NAME_REF)) {
+						snamestrs += strlen(meminfo->ar_file_header.ar_member_name);
+						snamestrs += 2; /* AR_OBJ_PADDING and '/' */
+					}
 
 					break;
 			}
